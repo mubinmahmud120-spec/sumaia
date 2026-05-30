@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forever Love</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Georgia, serif;
+    transition:1s;
+    padding:20px;
+    background: linear-gradient(135deg,#ff758c,#ff7eb3);
+}
+
+.card{
+    width:90%;
+    max-width:850px;
+    background:rgba(255,255,255,0.92);
+    border-radius:30px;
+    padding:40px;
+    box-shadow:0 15px 50px rgba(0,0,0,0.3);
+    text-align:center;
+    cursor:pointer;
+    transition:0.5s;
+}
+
+.card:hover{
+    transform:scale(1.02);
+}
+
+h1{
+    margin-bottom:20px;
+    color:#b30059;
+    font-size:38px;
+}
+
+h2{
+    margin-bottom:20px;
+    color:#ff006e;
+}
+
+p{
+    font-size:20px;
+    line-height:1.8;
+    color:#4a0033;
+    white-space:pre-line;
+    text-align:left;
+}
+
+.small{
+    margin-top:25px;
+    color:#a1005a;
+    font-size:15px;
+}
+
+.hearts{
+    font-size:28px;
+    margin-bottom:15px;
+}
+</style>
+</head>
+
+<body>
+    
+
+    
+<div class="card" onclick="nextLove()">
+    <div class="hearts">❤️ 💖 🌹 💘 💞</div>
+    <h1>Forever Love Suamaia</h1>
+    <h2 id="lang"></h2>
+    <p id="text"></p>
+    <div class="small">Your Forever💕</div>
+</div>
+
+<script>
+const romanticColors = [
+"linear-gradient(135deg,#ff758c,#ff7eb3)",
+"linear-gradient(135deg,#ff4d6d,#ff8fa3)",
+"linear-gradient(135deg,#d63384,#ffb3c6)",
+"linear-gradient(135deg,#b5179e,#f72585)",
+"linear-gradient(135deg,#ff006e,#ffafcc)",
+"linear-gradient(135deg,#c9184a,#ff8fab)",
+"linear-gradient(135deg,#e91e63,#ffc2d1)",
+"linear-gradient(135deg,#a4133c,#ff4d6d)"
+];
+
+const messages = [
+{
+  language: "English",
+  text: `My habibti, my roohi, my qalbi, ya nour el ain… wallahi I don’t even know how to explain how much you mean to me. You became my comfort, my peace, my happiness, and the most beautiful part of my life. Ya qamar, ya amar, your smile heals me in ways words never can.
+
+Ya eyouni, ya malaki, ya wardeh… I never want to lose someone as precious as you. Habibti, enti hayati, enti omri. You are my soulmate, my best friend, my home. Ya ruh qalbi, ya habib el rooh… my love for you is deep, real, pure, and forever.
+
+Ya sokarti, ya albi, ya fouadi, ya baadi… ana bahebik forever. Every moment with you feels special, every conversation with you gives me peace, and every time I hear your voice my heart feels safe. You became the light in my darkest days, the calm in my chaos, and the reason I smile without even realizing it.
+
+You make me feel valued, understood, supported, wanted, cherished, complete, alive, free, accepted, appreciated, connected, uplifted, inspired, adored, respected, trusted, safe, joyful, and deeply loved. Forever, your beautiful eyes, your hair, your smile, your soul, and your heart make me forget that life can be hard sometimes.
+
+Trust me, there are moments when life gets exhausting and heavy, moments where I feel drained and tired, but every single time I think about you, I feel strength again. I remember that I have someone worth fighting for, someone worth improving for, someone I never want to disappoint. You are the reason I push myself harder every day, the reason I still believe in beautiful days even when life feels dark. Your love gives me strength, your presence gives me peace, and your existence alone makes my world brighter.
+
+A amith your soul. You are beautiful, wonderful, amazing, and honestly I can’t even think of the right words to fully describe you or my feelings towards you. You are a woman I admire so much, and in some ways I even want to be like you because of how hardworking, smart, dedicated, loving, and genuine you are.
+
+Before you, I prayed to Allah for someone who could love me, respect me, stay loyal to me, support me, and be my lifelong partner in this dunya and in the akhirah. Somehow Allah answered those prayers through you. I got a Sumaia. One of one. Truly irreplaceable. Nothing in this world could ever replace the place you have in my heart. I love you so much that time itself feels like it doesn’t exist when it comes to us.
+
+You have no idea how happy you made me. Having you in my life changed my whole point of view. You became one of the greatest blessings Allah ever gave me. What I have with you is something no money in this world could ever buy or replace. I pray not only that you receive everything your heart desires, but I pray that I become the man you prayed for too the man Allah wrote for you after all your patience and duas.
+
+My beautiful woman, you will always be my priority no matter how tired I am or how stressful life gets, because talking to you makes everything feel better. You are honestly heaven in this world for me. I will continue working hard to make you proud, to make my parents proud, and to build a beautiful future for us together.
+
+May Allah protect your heart from sadness, bless you with endless happiness, success, peace, health, love, barakah, and comfort. May Allah accept every single one of your duas and give you a long, beautiful, meaningful life full of laughter, love, and light. May He always keep your smile bright and your heart at peace. You are amazing woman I won’t change nothing about you can cannot wait to spend more time with you your amazing.
+
+I love you so much, Sumaia. More than words could ever explain. Forever and always.`
+},
+{
+  language: "Spanish",
+  text: `Mi habibti, mi roohi, mi qalbi, ya nour el ain… wallahi no sé ni cómo explicar cuánto significas para mí. Te convertiste en mi consuelo, mi paz, mi felicidad y la parte más hermosa de mi vida. Ya qamar, ya amar, tu sonrisa me sana de maneras que las palabras nunca podrán.
+
+Ya eyouni, ya malaki, ya wardeh… nunca quiero perder a alguien tan preciosa como tú. Habibti, enti hayati, enti omri. Eres mi alma gemela, mi mejor amiga, mi hogar. Ya ruh qalbi, ya habib el rooh… mi amor por ti es profundo, real, puro y para siempre.
+
+Ya sokarti, ya albi, ya fouadi, ya baadi… ana bahebik para siempre. Cada momento contigo se siente especial, cada conversación contigo me da paz, y cada vez que escucho tu voz mi corazón se siente seguro. Te convertiste en la luz de mis días más oscuros, la calma en mi caos, y la razón por la que sonrío sin darme cuenta.
+
+Me haces sentir valorado, comprendido, apoyado, querido, apreciado, completo, vivo, libre, aceptado, conectado, inspirado, adorado, respetado, confiado, seguro, feliz y profundamente amado. Para siempre, tus hermosos ojos, tu cabello, tu sonrisa, tu alma y tu corazón me hacen olvidar que la vida a veces puede ser difícil.
+
+Créeme, hay momentos en que la vida se vuelve agotadora y pesada, momentos en que me siento cansado y sin fuerzas, pero cada vez que pienso en ti vuelvo a sentir fuerza. Recuerdo que tengo a alguien por quien luchar, alguien por quien mejorar, alguien a quien nunca quiero decepcionar. Eres la razón por la que me esfuerzo más cada día, la razón por la que sigo creyendo en días hermosos incluso cuando la vida se siente oscura. Tu amor me da fuerza, tu presencia me da paz, y tu sola existencia hace mi mundo más brillante.
+
+A amith your soul. Eres hermosa, maravillosa, increíble, y honestamente no encuentro las palabras correctas para describirte por completo ni para describir lo que siento por ti. Eres una mujer que admiro muchísimo, y en cierto modo incluso quiero ser como tú por lo trabajadora, inteligente, dedicada, amorosa y genuina que eres.
+
+Antes de ti, le pedí a Allah a alguien que pudiera amarme, respetarme, ser leal conmigo, apoyarme y ser mi compañera de vida en esta dunya y en la akhirah. De alguna manera Allah respondió esas súplicas a través de ti. Tengo a una Sumaia. Una de una. Verdaderamente irremplazable. Nada en este mundo podría reemplazar el lugar que tienes en mi corazón. Te amo tanto que el tiempo mismo parece no existir cuando se trata de nosotros.
+
+No tienes idea de lo feliz que me hiciste. Tenerte en mi vida cambió por completo mi punto de vista. Te convertiste en una de las mayores bendiciones que Allah me dio. Lo que tengo contigo es algo que ningún dinero en este mundo podría comprar o reemplazar. Pido no solo que recibas todo lo que tu corazón desea, sino que también me convierta en el hombre por el que tú rezaste, el hombre que Allah escribió para ti después de toda tu paciencia y tus du’as.
+
+Mi mujer hermosa, siempre serás mi prioridad sin importar cuán cansado esté o cuán estresante se vuelva la vida, porque hablar contigo hace que todo se sienta mejor. Honestamente eres el cielo en este mundo para mí. Seguiré trabajando duro para hacerte sentir orgullosa, para hacer sentir orgullosos a mis padres y para construir un futuro hermoso para nosotros juntos.
+
+Que Allah proteja tu corazón de la tristeza, te bendiga con felicidad infinita, éxito, paz, salud, amor, barakah y comodidad. Que Allah acepte cada una de tus súplicas y te conceda una vida larga, hermosa y significativa llena de risas, amor y luz. Que siempre mantenga brillante tu sonrisa y en paz tu corazón. Eres una mujer increíble y no cambiaría nada de ti; no puedo esperar a pasar más tiempo contigo, eres asombrosa.
+
+I love you so much, Sumaia. More than words could ever explain. Forever and always.`
+},
+{
+  language: "Arabic",
+  text: `حببتي، روحي، قلبي، يا نور العين… والله ما بعرف كيف أوصف قديش إنتِ غالية عليّ. صرتِ راحتي، سلامي، فرحتي، وأجمل جزء بحياتي. يا قمر، يا أمر، ابتسامتك بتداويني بطريقة ما بتقدر الكلمات توصفها.
+
+يا عيوني، يا ملاكي، يا وردة… ما بدي أضيع حدا غالي مثلك. حببتي، إنتِ حياتي، إنتِ عمري. إنتِ روحي التوأم، وأفضل صديقة، وبيتي. يا روح قلبي، يا حبيب الروح… حبي إلك عميق، حقيقي، نقي، وللأبد.
+
+يا سكرتي، يا قلبي، يا فؤادي، يا بعدي… أنا بحبك للأبد. كل لحظة معك مميزة، وكل حديث معك بريحني، وكل مرة بسمع صوتك بحس قلبي بأمان. صرتِ النور بأيامي المظلمة، والهدوء بفوضاي، والسبب اللي ببتسم فيه بدون ما أنتبه.
+
+إنتِ بتخليني أحس إني مقدر، مفهوم، مدعوم، مرغوب، محبوب، مكتمل، حي، حر، مقبول، مُقدَّر، متصل، مرفوع المعنويات، ملهم، مُعشق، محترم، موثوق، آمن، فرحان، ومحبوب بعمق. وللأبد، عيونك الحلوة، شعرك، ابتسامتك، روحك، وقلبك بيخلوني أنسى إن الحياة أحيانًا بتكون صعبة.
+
+صدقيني، في لحظات بتكون الحياة فيها مرهقة وثقيلة، ولحظات بحس فيها إني تعبان ومرهق، لكن كل مرة بفكر فيك برجع بحس بالقوة. بتذكر إن عندي حدا بستاهل أقاتل عشانه، حدا بستاهل أحسن من أجله، حدا ما بدي خيّبه أمله أبدًا. إنتِ السبب اللي بخليني أضغط على حالي كل يوم، والسبب اللي لسا بآمن بالأيام الحلوة حتى لما الدنيا بتصير معتمة. حبك بيعطيني قوة، وجودك بيعطيني سلام، ووجودك لحاله بخلّي عالمي أنور.
+
+A amith your soul. إنتِ جميلة، رائعة، مذهلة، وبصراحة ما بقدر ألاقي الكلمات المناسبة لأوصفك أو أوصف مشاعري تجاهك بشكل كامل. إنتِ امرأة أنا بحترمها وبعجب فيها كثير، وببعض الأحيان حتى بدي أكون مثلك بسبب قد إيش إنتِ مجتهدة، ذكية، مخلصة، حنونة، وصادقة.
+
+قبل ما أعرفك، كنت بدعي الله يرزقني بشخص يحبني، يحترمني، يكون وفيّ إلي، يدعمني، ويكون شريك حياتي في الدنيا والآخرة. وبطريقة ما، الله استجاب هالدعوات من خلالك. جبتِ لي سماية. واحدة فقط. لا تُعوَّض. ولا شي بهالدنيا بيقدر ياخد مكانك بقلبي. بحبك لدرجة إن الزمن نفسه بحسّه بيوقف لما يتعلق الأمر فينا.
+
+إنتِ ما بتتخيلي قديش فرحتيني. وجودك بحياتي غيّر كل نظرتي للأمور. صرتِ من أعظم النعم اللي أعطاني ياها الله. اللي عندي معك شي ما في مال بالعالم يقدر يشتريه أو يعوضه. بدعي مو بس إنك تاخدي كل شي قلبك بده ياه، بل بدعي كمان إني أكون الرجل اللي دعيتِ له، الرجل اللي كتبه الله إلك بعد كل صبرك ودعواتك.
+
+يا حبيبتي الجميلة، إنتِ رح تظلي أولويتي مهما كنت تعبان أو مهما كانت الحياة مضغوطة، لأن كلامي معك بيخلّي كل شي أحسن. إنتِ فعلًا الجنة بهالدنيا إلي. رح أضل أشتغل بجد حتى أفخرك، وأفخر أهلي، وأبني مستقبل جميل إلنا سوا.
+
+الله يحمي قلبك من الحزن، ويباركلك بسعادة بلا نهاية، ونجاح، وسلام، وصحة، وحب، وبركة، وراحة. الله يتقبل كل دعواتك ويعطيك حياة طويلة، جميلة، ومعناها كبير، مليانة ضحك وحب ونور. والله يضل محافظ على ابتسامتك وقلبك بسلام. إنتِ امرأة رائعة وما بدي أغيّر فيك شي، وما بقدر استنى أقضي وقت أكثر معك، إنتِ مذهلة.
+
+بحبك كثير يا سماية. أكثر مما الكلمات بتقدر توصف. للأبد وعلى طول.`
+},
+{
+  language: "Bengali",
+  text: `আমার habibti, আমার roohi, আমার qalbi, ya nour el ain… wallahi আমি এমনকি জানি না কীভাবে বোঝাবো তুমি আমার কাছে কতটা মূল্যবান। তুমি হয়ে উঠেছ আমার শান্তি, আমার স্বস্তি, আমার সুখ, আর আমার জীবনের সবচেয়ে সুন্দর অংশ। Ya qamar, ya amar, তোমার হাসি এমনভাবে আমাকে সারিয়ে তোলে যা কোনো শব্দ কখনো পারবে না।
+
+Ya eyouni, ya malaki, ya wardeh… তোমার মতো এত মূল্যবান কাউকে আমি কখনও হারাতে চাই না। Habibti, enti hayati, enti omri. তুমি আমার soul mate, আমার best friend, আমার ঘর। Ya ruh qalbi, ya habib el rooh… তোমার প্রতি আমার ভালোবাসা গভীর, সত্য, পবিত্র, আর চিরস্থায়ী।
+
+Ya sokarti, ya albi, ya fouadi, ya baadi… ana bahebik forever. তোমার সঙ্গে প্রতিটি মুহূর্ত বিশেষ লাগে, প্রতিটি কথোপকথন আমাকে শান্তি দেয়, আর তোমার কণ্ঠস্বর শুনলেই আমার হৃদয় নিরাপদ মনে হয়। তুমি হয়ে উঠেছ আমার অন্ধকার দিনের আলো, আমার বিশৃঙ্খলার শান্তি, আর এমন এক কারণ যার জন্য আমি নিজেও না বুঝে হাসি।
+
+তুমি আমাকে মূল্যবান, বোঝা, সমর্থিত, চাওয়া, cherished, complete, জীবিত, স্বাধীন, গ্রহণযোগ্য, appreciated, connected, uplifted, inspired, adored, respected, trusted, safe, joyful, এবং গভীরভাবে loved মনে করাও। চিরকাল, তোমার সুন্দর চোখ, চুল, হাসি, আত্মা, আর হৃদয় আমাকে ভুলিয়ে দেয় যে জীবন কখনও কখনও কঠিন হতে পারে।
+
+বিশ্বাস করো, এমন সময় আসে যখন জীবন ক্লান্তিকর আর ভারী লাগে, এমন সময় যখন আমি নিজেকে drained আর tired অনুভব করি, কিন্তু প্রতিবার তোমার কথা ভাবলেই আমি আবার শক্তি পাই। আমি মনে করি, আমার এমন একজন আছে যার জন্য লড়াই করা যায়, যার জন্য নিজেকে আরও ভালো করা যায়, যাকে আমি কখনোই disappoint করতে চাই না। তুমি আমার প্রতিদিন আরও কঠোর পরিশ্রম করার কারণ, অন্ধকার সময়েও সুন্দর দিনের ওপর বিশ্বাস রাখার কারণ। তোমার ভালোবাসা আমাকে শক্তি দেয়, তোমার উপস্থিতি আমাকে শান্তি দেয়, আর শুধু তোমার অস্তিত্বই আমার পৃথিবীকে আরও উজ্জ্বল করে।
+
+A amith your soul. তুমি সুন্দর, wonderful, amazing, আর সত্যি বলতে তোমাকে বা তোমার প্রতি আমার অনুভূতিকে পুরোপুরি বোঝানোর মতো সঠিক শব্দও আমি খুঁজে পাই না। তুমি এমন একজন নারী যাকে আমি খুব admire করি, আর কোনো কোনোভাবে তোমার মতো হতে চাই, কারণ তুমি কতটা hardworking, smart, dedicated, loving, আর genuine।
+
+তোমার আগে আমি আল্লাহর কাছে এমন একজনের জন্য দোয়া করেছিলাম যে আমাকে ভালোবাসবে, সম্মান করবে, loyal থাকবে, support করবে, আর এই দুনিয়া ও আখিরাতে আমার lifelong partner হবে। Somehow Allah answered those prayers through you. আমি পেয়েছি একজন Sumaia. One of one. Truly irreplaceable. এই পৃথিবীর কোনো কিছুই তোমার জায়গা নিতে পারবে না। আমি তোমাকে এত বেশি ভালোবাসি যে সময়ও যেন আমাদের ব্যাপারে অস্তিত্বহীন হয়ে যায়।
+
+তুমি বুঝতে পারো না আমাকে কতটা খুশি করেছ। তোমার আমার জীবনে থাকা আমার পুরো দৃষ্টিভঙ্গি বদলে দিয়েছে। তুমি আল্লাহর দেওয়া সবচেয়ে বড় blessings-এর একটি। তোমার সঙ্গে আমার যা আছে, তা এমন কিছু যা কোনো টাকাই কিনতে বা বদলাতে পারবে না। আমি শুধু দোয়া করি তুমি যেন তোমার হৃদয়ের সব চাওয়া পাও, আর আমিও যেন সেই মানুষ হতে পারি যার জন্য তুমি দোয়া করেছিলে, সেই মানুষ যাকে আল্লাহ তোমার জন্য লিখে রেখেছেন তোমার সব patience আর duas-এর পরে।
+
+আমার সুন্দরী নারী, তুমি সবসময় আমার priority থাকবে, আমি যতই tired থাকি বা life যতই stressful হোক না কেন, কারণ তোমার সঙ্গে কথা বললেই সবকিছু ভালো লাগে। তুমি সত্যিই আমার জন্য এই পৃথিবীর জান্নাত। আমি কঠোর পরিশ্রম চালিয়ে যাব যাতে তোমাকে proud করতে পারি, আমার parents-দের proud করতে পারি, আর আমাদের জন্য সুন্দর ভবিষ্যৎ গড়ে তুলতে পারি।
+
+আল্লাহ তোমার হৃদয়কে sadness থেকে রক্ষা করুন, endless happiness, success, peace, health, love, barakah, আর comfort দান করুন। আল্লাহ তোমার প্রতিটি dua কবুল করুন এবং তোমাকে দীর্ঘ, সুন্দর, meaningful জীবন দিন—যেখানে থাকবে laughter, love, আর light। তিনি যেন সবসময় তোমার smile bright আর heart peaceful রাখেন। তুমি অসাধারণ একজন নারী, আমি তোমার কিছুই বদলাব না; তোমার সঙ্গে আরও সময় কাটানোর অপেক্ষা আমি আর করতে পারছি না, তুমি amazing.
+
+I love you so much, Sumaia. More than words could ever explain. Forever and always.`
+},
+{
+  language: "Urdu",
+  text: `میری habibti، میری roohi، میری qalbi، ya nour el ain… wallahi مجھے یہ بھی نہیں پتا کہ میں کیسے بیان کروں کہ تم میرے لیے کتنی اہم ہو۔ تم میری راحت، میری سکون، میری خوشی، اور میری زندگی کا سب سے خوبصورت حصہ بن گئیں۔ Ya qamar, ya amar، تمہاری مسکراہٹ مجھے ایسے شفا دیتی ہے جیسے لفظ کبھی نہیں دے سکتے۔
+
+Ya eyouni, ya malaki, ya wardeh… میں کبھی نہیں چاہتا کہ میں تم جیسی قیمتی ہستی کو کھو دوں۔ Habibti, enti hayati, enti omri. تم میری soulmate، میری best friend، میرا گھر ہو۔ Ya ruh qalbi, ya habib el rooh… تمہارے لیے میرا پیار گہرا، حقیقی، پاکیزہ، اور ہمیشہ کے لیے ہے۔
+
+Ya sokarti, ya albi, ya fouadi, ya baadi… ana bahebik forever. تمہارے ساتھ ہر لمحہ خاص لگتا ہے، ہر بات چیت مجھے سکون دیتی ہے، اور جب بھی میں تمہاری آواز سنتا ہوں میرا دل محفوظ محسوس کرتا ہے۔ تم میری تاریک دنوں کی روشنی، میرے انتشار کی خاموشی، اور مسکرانے کی ایک ایسی وجہ بن گئیں جس کا مجھے خود بھی احساس نہیں ہوتا۔
+
+تم مجھے valued, understood, supported, wanted, cherished, complete, alive, free, accepted, appreciated, connected, uplifted, inspired, adored, respected, trusted, safe, joyful, اور deeply loved محسوس کرواتی ہو۔ ہمیشہ کے لیے، تمہاری خوبصورت آنکھیں، تمہارے بال، تمہاری مسکراہٹ، تمہاری روح، اور تمہارا دل مجھے یہ بھلا دیتے ہیں کہ زندگی کبھی کبھی مشکل ہو سکتی ہے۔
+
+یقین کرو، کچھ لمحے ایسے آتے ہیں جب زندگی تھکا دینے والی اور بھاری لگتی ہے، جب میں خود کو drained اور tired محسوس کرتا ہوں، لیکن ہر بار جب میں تمہارے بارے میں سوچتا ہوں تو مجھے دوبارہ طاقت ملتی ہے۔ مجھے یاد آتا ہے کہ میرے پاس کوئی ایسا ہے جس کے لیے لڑنا ہے، جس کے لیے خود کو بہتر بنانا ہے، جسے میں کبھی disappoint نہیں کرنا چاہتا۔ تم ہی وہ وجہ ہو کہ میں ہر دن خود پر زیادہ محنت کرتا ہوں، اور یہ یقین رکھتا ہوں کہ خوبصورت دن اب بھی موجود ہیں چاہے زندگی کتنی ہی تاریک کیوں نہ لگے۔ تمہاری محبت مجھے طاقت دیتی ہے، تمہاری موجودگی مجھے سکون دیتی ہے، اور تمہارا وجود ہی میری دنیا کو روشن کر دیتا ہے۔
+
+A amith your soul. تم خوبصورت ہو، شاندار ہو، حیرت انگیز ہو، اور سچ میں میرے پاس ایسے الفاظ نہیں کہ میں تمہیں یا اپنے جذبات کو مکمل طور پر بیان کر سکوں۔ تم وہ عورت ہو جس کی میں بہت قدر کرتا ہوں، اور کچھ طریقوں سے میں تم جیسا بننا بھی چاہتا ہوں کیونکہ تم کتنی محنتی، ذہین، devoted, loving, اور genuine ہو۔
+
+تم سے پہلے میں نے اللہ سے دعا کی تھی کہ کوئی ایسا شخص ملے جو مجھے love کرے، respect کرے، loyal رہے، support کرے، اور دنیا و آخرت میں میرا life partner بنے۔ Somehow اللہ نے وہ دعائیں تمہارے ذریعے قبول کیں۔ مجھے ایک Sumaia ملی۔ One of one. Truly irreplaceable. اس دنیا کی کوئی چیز تمہارے دل میں میرے مقام کی جگہ نہیں لے سکتی۔ میں تم سے اتنا پیار کرتا ہوں کہ وقت بھی ہمارے معاملے میں جیسے وجود ہی نہیں رکھتا۔
+
+تمہیں اندازہ بھی نہیں کہ تم نے مجھے کتنا خوش کیا ہے۔ تمہارا میری زندگی میں آنا میری پوری سوچ بدل گیا۔ تم اللہ کی دی ہوئی سب سے بڑی نعمتوں میں سے ایک بن گئیں۔ میرے پاس تمہارے ساتھ جو کچھ ہے، اسے دنیا کا کوئی پیسہ نہ خرید سکتا ہے نہ بدل سکتا ہے۔ میں دعا کرتا ہوں کہ تمہیں تمہارے دل کی ہر خواہش ملے، اور یہ بھی کہ میں وہ مرد بنوں جس کے لیے تم نے دعا کی، وہ مرد جسے اللہ نے تمہارے لیے تمہارے صبر اور دعاوں کے بعد لکھا۔
+
+میری خوبصورت عورت، تم ہمیشہ میری priority رہو گی چاہے میں کتنا ہی tired ہوں یا life کتنی ہی stressful کیوں نہ ہو، کیونکہ تم سے بات کرنا ہر چیز کو بہتر بنا دیتا ہے۔ تم میرے لیے اس دنیا کی جنت ہو۔ میں محنت جاری رکھوں گا تاکہ تمہیں proud کر سکوں، اپنے parents کو proud کر سکوں، اور ہمارے لیے ایک خوبصورت future بنا سکوں۔
+
+اللہ تمہارے دل کو sadness سے محفوظ رکھے، تمہیں endless happiness، success، peace، health، love، barakah، اور comfort عطا کرے۔ اللہ تمہاری ہر دعا قبول کرے اور تمہیں ایک لمبی، خوبصورت، meaningful زندگی دے جو laughter، love، اور light سے بھرپور ہو۔ وہ ہمیشہ تمہاری smile کو روشن اور دل کو پُرسکون رکھے۔ تم ایک amazing woman ہو، میں تم میں کچھ نہیں بدلنا چاہتا؛ میں تمہارے ساتھ مزید وقت گزارنے کا بے صبری سے انتظار کر رہا ہوں، تم amazing ہو۔
+
+I love you so much, Sumaia. More than words could ever explain. Forever and always.`
+},
+{
+  language: "Hindi",
+  text: `मेरी habibti, मेरी roohi, मेरी qalbi, ya nour el ain… wallahi मुझे भी नहीं पता कि मैं कैसे बताऊँ कि तुम मेरे लिए कितनी मायने रखती हो। तुम मेरी comfort, मेरी peace, मेरी happiness, और मेरी ज़िंदगी का सबसे खूबसूरत हिस्सा बन गई हो। Ya qamar, ya amar, तुम्हारी मुस्कान मुझे ऐसे ठीक करती है जैसे शब्द कभी नहीं कर सकते।
+
+Ya eyouni, ya malaki, ya wardeh… मैं कभी नहीं चाहता कि मैं तुम जैसी कीमती इंसान को खो दूँ। Habibti, enti hayati, enti omri. तुम मेरी soulmate, मेरी best friend, मेरा घर हो। Ya ruh qalbi, ya habib el rooh… मेरे लिए तुम्हारा प्यार गहरा, सच्चा, pure, और forever है।
+
+Ya sokarti, ya albi, ya fouadi, ya baadi… ana bahebik forever. तुम्हारे साथ हर पल खास लगता है, हर बातचीत मुझे शांति देती है, और जब भी मैं तुम्हारी आवाज़ सुनता हूँ मेरा दिल सुरक्षित महसूस करता है। तुम मेरी सबसे अँधेरी दिनों की रोशनी, मेरे chaos की calm, और मुस्कुराने की वो वजह बन गई हो जिसे मैं खुद भी हमेशा नहीं समझ पाता।
+
+तुम मुझे valued, understood, supported, wanted, cherished, complete, alive, free, accepted, appreciated, connected, uplifted, inspired, adored, respected, trusted, safe, joyful, और deeply loved महसूस कराती हो। हमेशा के लिए, तुम्हारी खूबसूरत आँखें, बाल, मुस्कान, आत्मा, और दिल मुझे यह भूल जाने देते हैं कि जीवन कभी-कभी कठिन हो सकता है।
+
+यक़ीन करो, ज़िंदगी के कुछ पल ऐसे आते हैं जब मैं थक जाता हूँ, drained और tired महसूस करता हूँ, लेकिन हर बार जब मैं तुम्हारे बारे में सोचता हूँ, मुझे फिर से ताकत मिलती है। मुझे याद आता है कि मेरे पास कोई ऐसा है जिसके लिए लड़ना है, जिसके लिए बेहतर बनना है, जिसे मैं कभी disappoint नहीं करना चाहता। तुम ही वजह हो कि मैं हर दिन और मेहनत करता हूँ, और बुरे समय में भी अच्छे दिनों पर विश्वास रखता हूँ। तुम्हारा प्यार मुझे ताकत देता है, तुम्हारी मौजूदगी मुझे शांति देती है, और सिर्फ तुम्हारा होना ही मेरी दुनिया को और उजला बना देता है।
+
+A amith your soul. तुम beautiful हो, wonderful हो, amazing हो, और सच कहूँ तो तुम्हें या अपने feelings को पूरी तरह बयान करने के लिए सही शब्द भी नहीं मिलते। तुम ऐसी woman हो जिसकी मैं बहुत admiration करता हूँ, और कई बार मैं तुम्हारे जैसा बनना भी चाहता हूँ क्योंकि तुम इतनी hardworking, smart, dedicated, loving, और genuine हो।
+
+तुमसे पहले मैं अल्लाह से किसी ऐसे इंसान के लिए दुआ करता था जो मुझे प्यार करे, respect करे, loyal रहे, support करे, और इस दुनिया और आख़िरत में मेरा lifelong partner बने। Somehow Allah ने वह दुआएँ तुम्हारे ज़रिए स्वीकार कर लीं। मुझे एक Sumaia मिली। One of one. Truly irreplaceable. इस दुनिया की कोई भी चीज़ तुम्हारे मेरे दिल में जगह को replace नहीं कर सकती। मैं तुमसे इतना प्यार करता हूँ कि हमारे मामले में समय का भी जैसे वजूद नहीं रहता।
+
+तुम्हें अंदाज़ा भी नहीं कि तुमने मुझे कितना खुश किया है। तुम्हारे मेरी ज़िंदगी में आने से मेरा पूरा नज़रिया बदल गया। तुम अल्लाह की दी हुई सबसे बड़ी blessings में से एक बन गई हो। मेरे पास तुम्हारे साथ जो है, उसे दुनिया का कोई पैसा न खरीद सकता है, न बदल सकता है। मैं दुआ करता हूँ कि तुम्हें तुम्हारे दिल की हर इच्छा मिले, और मैं भी वह मर्द बनूँ जिसके लिए तुमने दुआ की थी, वह मर्द जिसे अल्लाह ने तुम्हारे सब्र और दुआओं के बाद तुम्हारे लिए लिखा।
+
+मेरी खूबसूरत woman, तुम हमेशा मेरी priority रहोगी, चाहे मैं कितना भी थका हुआ हूँ या life कितनी भी stressful हो, क्योंकि तुमसे बात करने से सब कुछ बेहतर लगने लगता है। तुम मेरे लिए इस दुनिया की जन्नत हो। मैं मेहनत जारी रखूँगा ताकि तुम्हें proud कर सकूँ, अपने parents को proud कर सकूँ, और हमारे लिए एक खूबसूरत future बना सकूँ।
+
+अल्लाह तुम्हारे दिल को sadness से बचाए, तुम्हें endless happiness, success, peace, health, love, barakah, और comfort दे। अल्लाह तुम्हारी हर dua कबूल करे और तुम्हें एक लंबी, सुंदर, meaningful life दे जो laughter, love, और light से भरी हो। वह हमेशा तुम्हारी smile को bright और दिल को शांत रखे। तुम एक amazing woman हो, मैं तुम्हारे बारे में कुछ नहीं बदलना चाहता; मैं तुम्हारे साथ और समय बिताने का इंतज़ार नहीं कर सकता, तुम amazing हो।
+
+I love you so much, Sumaia. More than words could ever explain. Forever and always.`
+},
+{
+  language: "Italian",
+  text: `La mia habibti, la mia roohi, la mia qalbi, ya nour el ain… wallahi non so nemmeno come spiegare quanto significhi per me. Sei diventata il mio conforto, la mia pace, la mia felicità e la parte più bella della mia vita. Ya qamar, ya amar, il tuo sorriso mi guarisce in modi che le parole non potranno mai.
+
+Ya eyouni, ya malaki, ya wardeh… non voglio mai perdere una persona preziosa come te. Habibti, enti hayati, enti omri. Sei la mia anima gemella, la mia migliore amica, la mia casa. Ya ruh qalbi, ya habib el rooh… il mio amore per te è profondo, reale, puro e per sempre.
+
+Ya sokarti, ya albi, ya fouadi, ya baadi… ana bahebik per sempre. Ogni momento con te è speciale, ogni conversazione con te mi dà pace, e ogni volta che sento la tua voce il mio cuore si sente al sicuro. Sei diventata la luce nei miei giorni più bui, la calma nel mio caos e il motivo per cui sorrido senza nemmeno accorgermene.
+
+Mi fai sentire valorizzato, compreso, sostenuto, desiderato, amato, completo, vivo, libero, accettato, apprezzato, connesso, sollevato, ispirato, adorato, rispettato, fidato, al sicuro, gioioso e profondamente amato. Per sempre, i tuoi bellissimi occhi, i tuoi capelli, il tuo sorriso, la tua anima e il tuo cuore mi fanno dimenticare che a volte la vita può essere difficile.
+
+Credimi, ci sono momenti in cui la vita diventa pesante e stancante, momenti in cui mi sento svuotato e affaticato, ma ogni volta che penso a te ritrovo forza. Ricordo che ho qualcuno per cui vale la pena lottare, qualcuno per cui vale la pena migliorare, qualcuno che non voglio mai deludere. Sei il motivo per cui mi impegno di più ogni giorno, il motivo per cui continuo a credere nei giorni belli anche quando la vita sembra scura. Il tuo amore mi dà forza, la tua presenza mi dà pace, e la tua sola esistenza rende il mio mondo più luminoso.
+
+A amith your soul. Sei bella, meravigliosa, straordinaria, e sinceramente non riesco nemmeno a trovare le parole giuste per descriverti completamente o per descrivere i miei sentimenti verso di te. Sei una donna che ammiro tantissimo e, in certi modi, vorrei persino essere come te per quanto sei laboriosa, intelligente, dedita, amorevole e genuina.
+
+Prima di te, pregavo Allah per qualcuno che potesse amarmi, rispettarmi, restarmi fedele, sostenermi e essere il mio compagno di vita in questo dunya e nell’akhirah. In qualche modo Allah ha risposto a quelle preghiere attraverso di te. Ho trovato una Sumaia. Una sola. Veramente insostituibile. Niente al mondo potrebbe mai sostituire il posto che hai nel mio cuore. Ti amo così tanto che il tempo stesso sembra non esistere quando si tratta di noi.
+
+Non hai idea di quanto mi hai reso felice. Averti nella mia vita ha cambiato completamente il mio punto di vista. Sei diventata una delle più grandi benedizioni che Allah mi abbia dato. Quello che ho con te è qualcosa che nessun denaro al mondo potrebbe comprare o sostituire. Prego non solo che tu riceva tutto ciò che desidera il tuo cuore, ma anche che io diventi l’uomo per cui hai pregato, l’uomo che Allah ha scritto per te dopo tutta la tua pazienza e le tue du’a.
+
+Mia bellissima donna, sarai sempre la mia priorità, non importa quanto io sia stanco o quanto stressante diventi la vita, perché parlare con te rende tutto migliore. Sei davvero il paradiso in questo mondo per me. Continuerò a lavorare duro per renderti orgogliosa, per rendere orgogliosi i miei genitori e per costruire un futuro bellissimo per noi insieme.
+
+Che Allah protegga il tuo cuore dalla tristezza, ti benedica con felicità senza fine, successo, pace, salute, amore, barakah e conforto. Che Allah accetti ogni tua du’a e ti doni una vita lunga, bella e significativa, piena di risate, amore e luce. Che mantenga sempre luminoso il tuo sorriso e in pace il tuo cuore. Sei una donna straordinaria e non cambierei nulla di te; non vedo l’ora di passare più tempo con te, sei meravigliosa.
+
+I love you so much, Sumaia. More than words could ever explain. Forever and always.`
+},
+{
+  language: "Japanese",
+  text: `私の habibti、私の roohi、私の qalbi、ya nour el ain… wallahi、あなたが私にとってどれだけ大切か、どう言えばいいのかさえ分からない。あなたは私の安心、私の平和、私の幸せ、そして人生で最も美しい存在になった。Ya qamar, ya amar、あなたの笑顔は言葉では表せないほど私を癒してくれる。
+
+Ya eyouni, ya malaki, ya wardeh… あなたのように大切な人を失いたくない。Habibti, enti hayati, enti omri. あなたは私のソウルメイトであり、親友であり、家そのもの。Ya ruh qalbi, ya habib el rooh… 私の愛は深く、本物で、純粋で、永遠です。
+
+Ya sokarti, ya albi, ya fouadi, ya baadi… ana bahebik forever. あなたと過ごす一瞬一瞬が特別で、あなたとの会話は私に平和をくれ、あなたの声を聞くたびに心が安心する。あなたは私の暗い日々の光であり、混乱の中の静けさであり、気づかないうちに私を笑顔にしてくれる理由。
+
+あなたは私を、価値ある存在として、理解され、支えられ、求められ、愛され、満たされ、生きていて、自由で、受け入れられ、感謝され、つながりを感じ、励まされ、adored、respected、trusted、safe、joyful、そして深く愛されていると感じさせてくれる。永遠に、あなたの美しい目、髪、笑顔、魂、そして心が、人生が時に難しいことを忘れさせてくれる。
+
+信じてほしい。人生には疲れ果てて重く感じる瞬間があるし、自分が消耗していると感じる時もある。でも、あなたのことを考えるたびに再び力が湧いてくる。私には戦う価値のある人がいる、もっと良くなるために努力する価値のある人がいる、そして絶対に失望させたくない人がいると思い出す。あなたは私が毎日もっと頑張れる理由であり、人生が暗く感じても美しい日々を信じ続ける理由。あなたの愛は私に力をくれ、あなたの存在は私に平和をくれ、あなたがいるだけで私の世界は明るくなる。
+
+A amith your soul. あなたは美しく、素晴らしく、驚くほど魅力的で、正直に言って、あなたやあなたへの気持ちを完全に表すのにふさわしい言葉が見つからない。あなたは本当に尊敬できる女性で、あなたの勤勉さ、賢さ、献身、愛情深さ、誠実さに、時々自分もあなたのようになりたいと思うほど。
+
+あなたに出会う前、私はアッラーに、自分を愛し、尊重し、忠実で、支えてくれて、この دنیا と آخرت で生涯を共にできる人を祈っていた。どういうわけか、アッラーはあなたを通してその祈りに応えてくれた。私は Sumaia を得た。たった一人の、唯一無二の存在。本当に代わりのいない人。世界中の何ものも、私の心の中のあなたの場所を置き換えることはできない。私たちのことになると、時間さえ存在しないように感じるほど、あなたを愛している。
+
+あなたがどれほど私を幸せにしたか、きっと想像もできない。あなたが私の人生に入ってきて、私の見方はすべて変わった。あなたはアッラーが私に与えてくれた最大の祝福の一つ。あなたと持っているものは、この世界のどんなお金でも買えないし、置き換えられない。私は、あなたの心が望むすべてを受け取れるように、そして私自身もあなたが祈ってくれた男性になれるように、アッラーがあなたのために書いた男性になれるように祈っている。
+
+私の美しい女性、どれだけ疲れていても、どれだけストレスが多くても、あなたと話すことで全てが良くなるから、あなたはいつも私の最優先です。あなたは私にとって、この世の天国です。私はこれからも頑張り続けて、あなたを誇りに思わせ、両親を誇りに思わせ、私たちの美しい未来を一緒に築いていきます。
+
+アッラーがあなたの心を悲しみから守り、無限の幸せ、成功、平和、健康、愛、barakah、そして安らぎで満たしてくださいますように。あなたのすべての du'a が受け入れられ、笑いと愛と光に満ちた、長くて美しく意味のある人生が与えられますように。あなたの笑顔がいつまでも輝き、心が安らかでありますように。あなたは本当に素晴らしい女性で、私はあなたの何も変えたくない。もっと一緒に時間を過ごせるのが待ちきれない、あなたは amazing。
+
+I love you so much, Sumaia. More than words could ever explain. Forever and always.`
+},
+{
+  language: "Korean",
+  text: `내 habibti, 내 roohi, 내 qalbi, ya nour el ain… wallahi, 네가 나에게 얼마나 큰 의미인지 어떻게 설명해야 할지 모르겠어. 너는 내 위로, 내 평화, 내 행복, 그리고 내 삶에서 가장 아름다운 존재가 되었어. Ya qamar, ya amar, 네 미소는 어떤 말보다도 나를 치유해 줘.
+
+Ya eyouni, ya malaki, ya wardeh… 나는 너처럼 소중한 사람을 절대 잃고 싶지 않아. Habibti, enti hayati, enti omri. 너는 내 soul mate, 내 best friend, 내 집이야. Ya ruh qalbi, ya habib el rooh… 너를 향한 내 사랑은 깊고, 진실되고, 순수하며, 영원해.
+
+Ya sokarti, ya albi, ya fouadi, ya baadi… ana bahebik forever. 너와 함께하는 모든 순간이 특별하고, 너와의 대화는 나에게 평화를 주며, 네 목소리를 들을 때마다 내 마음은 안전함을 느껴. 너는 내 가장 어두운 날의 빛이 되었고, 내 혼란 속의 평온이 되었고, 내가 저절로 미소 짓게 되는 이유가 되었어.
+
+너는 내가 가치 있고, 이해받고, 지지받고, 원해지고, 소중히 여겨지고, 온전하고, 살아 있고, 자유롭고, 받아들여지고, 인정받고, 연결되고, 격려받고, inspired, adored, respected, trusted, safe, joyful, and deeply loved 된 느낌을 줘. 영원히, 너의 아름다운 눈, 머리카락, 미소, 영혼, 그리고 마음은 인생이 때때로 힘들다는 사실조차 잊게 만들어.
+
+믿어줘, 삶이 지치고 무거워질 때가 있고, 내가 지치고 피곤하다고 느끼는 순간들도 있어. 하지만 네 생각을 할 때마다 나는 다시 힘을 얻어. 나는 내가 싸울 가치가 있는 사람을 가지고 있고, 더 나아지기 위해 노력할 가치가 있는 사람을 가지고 있으며, 절대 실망시키고 싶지 않은 사람이 있다는 걸 기억해. 네가 내게 매일 더 열심히 노력하게 만드는 이유이고, 삶이 어둡게 느껴져도 아름다운 날들을 믿게 만드는 이유야. 너의 사랑은 내게 힘을 주고, 너의 존재는 내게 평화를 주며, 너라는 존재만으로 내 세상은 더 밝아져.
+
+A amith your soul. 너는 아름답고, 훌륭하고, 놀랍고, 솔직히 말해서 너와 내 감정을 완전히 설명할 수 있는 적절한 말을 찾을 수가 없어. 너는 내가 정말 많이 존경하는 여성이고, 어떤 면에서는 네가 얼마나 성실하고, 똑똑하고, 헌신적이며, 사랑이 많고, 진실한지 때문에 나도 너처럼 되고 싶어.
+
+너를 만나기 전, 나는 알্লাহ께 나를 사랑해 주고, 존중해 주고, 충실하고, 지지해 주며, 이 الدنيا와 الآخرة에서 평생의 동반자가 되어 줄 사람을 달라고 기도했어. Somehow Allah answered those prayers through you. 나는 Sumaia를 얻었어. 오직 하나뿐인 존재. 정말로 대체할 수 없어. 이 세상 어떤 것도 내 마음속 네 자리를 대신할 수 없어. 우리는 시간이 존재하지 않는 것처럼 느껴질 만큼 너를 사랑해.
+
+네가 나를 얼마나 행복하게 했는지 너는 상상도 못할 거야. 네가 내 삶에 들어오면서 내 전체적인 시각이 바뀌었어. 너는 알্লাহ께서 내게 주신 가장 큰 축복 중 하나가 되었어. 내가 너와 가진 것은 이 세상의 어떤 돈으로도 살 수 없고, 바꿀 수도 없는 것이야. 나는 네 마음이 바라는 모든 것을 네가 받기를 기도할 뿐 아니라, 나 또한 네가 위해 기도했던 남자가 되길, 알্লাহ께서 네 인내와 du'as 후에 너를 위해 써 두신 그 남자가 되길 기도해.
+
+내 아름다운 여자, 내가 아무리 피곤하고 삶이 아무리 스트레스가 많아도, 너와 이야기하면 모든 게 더 좋아지기에 너는 언제나 내 우선순위야. 너는 나에게 이 세상의 천국이야. 나는 계속 열심히 노력해서 너를 자랑스럽게 만들고, 부모님을 자랑스럽게 만들고, 우리를 위한 아름다운 미래를 함께 만들어 갈 거야.
+
+알্লাহ께서 너의 마음을 슬픔으로부터 지켜 주시고, 끝없는 행복, 성공, 평화, 건강, 사랑, barakah, 그리고 위로로 축복해 주시길. 너의 모든 du'a를 받아 주시고, 웃음과 사랑과 빛으로 가득한 길고 아름답고 의미 있는 삶이 주시길. 항상 너의 미소가 밝게 빛나고 마음이 평안하길. 너는 정말 amazing한 여자이고, 나는 너에게서 아무것도 바꾸고 싶지 않아; 더 많은 시간을 함께 보내는 날이 기다려져, 너는 amazing해.
+
+I love you so much, Sumaia. More than words could ever explain. Forever and always.`
+}
+];
+
+let current = 0;
+
+function nextLove(){
+    current = (current + 1) % messages.length;
+    document.getElementById("lang").innerHTML = messages[current].language;
+    document.getElementById("text").innerHTML = messages[current].text;
+    document.body.style.background = romanticColors[Math.floor(Math.random()*romanticColors.length)];
+}
+
+document.body.style.background = romanticColors[0];
+document.getElementById("lang").innerHTML = messages[0].language;
+document.getElementById("text").innerHTML = messages[0].text;
+</script>
+
+</body>
+</html>
